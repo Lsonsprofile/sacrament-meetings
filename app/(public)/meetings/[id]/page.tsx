@@ -1,16 +1,11 @@
 import MeetingDetail from '@/components/MeetingDetail';
 import type { SacramentMeeting } from '@/lib/types';
 import { notFound } from 'next/navigation';
-
-async function getMeeting(id: string) {
-  const res = await fetch(`http://localhost:3000/api/meetings/${id}`, { cache: 'no-store' });
-  if (!res.ok) return null;
-  return res.json();
-}
+import { getMeetingById } from '@/lib/meetings-db';
 
 export default async function MeetingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const meeting: SacramentMeeting | null = await getMeeting(id);
+  const meeting: SacramentMeeting | null = await getMeetingById(Number(id));
 
   if (!meeting) {
     notFound();
