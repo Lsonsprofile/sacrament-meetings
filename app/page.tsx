@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Users, BookOpen } from 'lucide-react';
@@ -15,19 +16,20 @@ export default function Home() {
             <p className="text-lg text-gray-600 mb-8">
               A simple way to organize and share sacrament meeting programs for your ward.
             </p>
-            <Link 
-              href="/meetings" 
+            <Link
+              href="/meetings"
               className="inline-block bg-[#2563eb] text-white px-6 py-3 rounded-md font-semibold hover:bg-blue-700 transition shadow-lg"
             >
               View Meetings &rarr;
             </Link>
           </div>
+
           <div className="md:w-1/2 relative h-64 md:h-96 w-full rounded-xl overflow-hidden shadow-2xl">
             {/* Using a placeholder temple image for the hero */}
-            <Image 
-              src="/temple.webp" 
-              alt="Temple image" 
-              fill 
+            <Image
+              src="/temple.webp"
+              alt="Temple image"
+              fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
@@ -43,11 +45,13 @@ export default function Home() {
             <h3 className="font-bold text-gray-800 mb-2">Organize</h3>
             <p className="text-sm text-gray-500">Plan meeting agendas with ease.</p>
           </div>
+
           <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center">
             <Users className="w-8 h-8 text-blue-600 mb-3" />
             <h3 className="font-bold text-gray-800 mb-2">Serve</h3>
             <p className="text-sm text-gray-500">Support leaders and speakers.</p>
           </div>
+
           <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center">
             <BookOpen className="w-8 h-8 text-blue-600 mb-3" />
             <h3 className="font-bold text-gray-800 mb-2">Share</h3>
@@ -58,8 +62,8 @@ export default function Home() {
 
       {/* Quote */}
       <section className="text-center mt-16 italic text-gray-500 text-sm">
-        <p>"For where two or three are gathered together in my name,</p>
-        <p>there am I in the midst of them."</p>
+        <p>&quot;For where two or three are gathered together in my name,</p>
+        <p>there am I in the midst of them.&quot;</p>
         <p className="mt-2 font-semibold">Matthew 18:20</p>
       </section>
     </div>
