@@ -4,6 +4,13 @@ import MeetingCard from '@/components/MeetingCard';
 import { Pagination } from '@/components/Pagination';
 import { Suspense } from 'react';
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Sacrament Meetings",
+  description: "View and navigate all sacrament meeting entries for Cedar Hills Ward.",
+};
+
 // This component fetches the data based on URL params
 async function MeetingsList({ query, currentPage }: { query: string; currentPage: number }) {
   const meetings = await getMeetings(query, currentPage);

@@ -1,8 +1,10 @@
-
 'use server';
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { signIn } from '@/auth';
+import { auth } from '@/auth';
+import { AuthError } from 'next-auth';
 
 import {
   addMeeting,
@@ -17,6 +19,15 @@ export type State = {
   errors?: Partial<Record<keyof MeetingFormData, string[]>>;
   message?: string | null;
 };
+
+// Helper function to verify authentication
+async function requireLeaderSession() {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error('Not authenticated');
+  }
+  return session;
+}
 
 function parseJsonField(formData: FormData, field: string) {
   const value = formData.get(field);
@@ -54,6 +65,8 @@ export async function createMeeting(
   _prevState: State,
   formData: FormData,
 ): Promise<State> {
+  await requireLeaderSession(); // Protect this action
+
   const validatedFields = meetingSchema.safeParse(
     getMeetingFormData(formData),
   );
@@ -84,6 +97,8 @@ export async function updateMeeting(
   _prevState: State,
   formData: FormData,
 ): Promise<State> {
+  await requireLeaderSession(); // Protect this action
+
   const validatedFields = meetingSchema.safeParse(
     getMeetingFormData(formData),
   );
@@ -119,6 +134,8 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(formData: FormData): Promise<void> {
+  await requireLeaderSession(); // Protect this action
+
   const id = Number(formData.get('id'));
 
   if (!Number.isInteger(id) || id <= 0) {
@@ -138,4 +155,23 @@ export async function deleteMeeting(formData: FormData): Promise<void> {
 
   revalidatePath('/meetings');
   redirect('/meetings');
+}
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  try {
+    await signIn('credentials', formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case 'CredentialsSignin':
+          return 'Invalid email or password.';
+        default:
+          return 'Something went wrong.';
+      }
+    }
+    throw error; 
+  }
 }

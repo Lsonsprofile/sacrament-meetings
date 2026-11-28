@@ -1,33 +1,12 @@
-
-'use client';
-
-import { Church } from 'lucide-react';
-import { useSyncExternalStore, Suspense } from 'react';
+import { Church, LogIn, LogOut } from 'lucide-react';
+import { Suspense } from 'react';
 import NavLinks from './NavLinks';
+import { auth, signOut } from '@/auth';
+import Link from 'next/link';
+import HeaderDate from './HeaderDate';
 
-function subscribe() {
-  return () => {};
-}
-
-function getToday() {
-  return new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
-
-function getServerToday() {
-  return '';
-}
-
-export default function Header() {
-  const today = useSyncExternalStore(
-    subscribe,
-    getToday,
-    getServerToday,
-  );
+export default async function Header() {
+  const session = await auth();
 
   return (
     <header className="bg-[#1e3a5f] text-white shadow-md">
@@ -45,13 +24,25 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="text-right text-sm">
-            <p className="text-blue-200">
-              {today ? today.split(',')[0] : ''}
-            </p>
-            <p className="font-semibold">
-              {today ? today.split(',').slice(1).join(',').trim() : ''}
-            </p>
+          <div className="flex items-center gap-6">
+            <HeaderDate />
+            {session?.user ? (
+              <form action={async () => {
+                'use server';
+                await signOut({ redirectTo: '/' });
+              }}>
+                <button className="flex items-center gap-2 bg-red-500 text-white px-4 py-1.5 rounded-md font-bold hover:bg-red-600 transition">
+                  <LogOut className="w-4 h-4" /> Sign Out
+                </button>
+              </form>
+            ) : (
+              <Link
+                href="/login"
+                className="flex items-center gap-2 bg-yellow-400 text-blue-900 px-4 py-1.5 rounded-md font-bold hover:bg-yellow-300 transition"
+              >
+                <LogIn className="w-4 h-4" /> Sign In
+              </Link>
+            )}
           </div>
         </div>
 

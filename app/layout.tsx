@@ -4,11 +4,17 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+export const instant = false; // <--- ADDED THIS LINE
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan and view sacrament meetings",
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description: "Plan and view sacrament meeting programs for your ward.",
+  metadataBase: new URL("https://sacrament-meetings-yfl8.vercel.app"), // Your live Vercel URL
 };
 
 export default function RootLayout({
