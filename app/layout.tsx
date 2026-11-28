@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Plan, organize, and view sacrament meeting programs for your ward. Manage meeting schedules and details in one place.",
 
   metadataBase: new URL(
-    "https://sacrament-meetings-yfl8.vercel.app"
+  "https://sacrament-meetings-alpha-ebon.vercel.app"
   ),
 
   openGraph: {
