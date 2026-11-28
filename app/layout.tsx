@@ -1,20 +1,53 @@
+
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const instant = false; // <--- ADDED THIS LINE
+export const instant = false;
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: {
     default: "Sacrament Meeting Planner",
     template: "%s | Sacrament Meeting Planner",
   },
-  description: "Plan and view sacrament meeting programs for your ward.",
-  metadataBase: new URL("https://sacrament-meetings-yfl8.vercel.app"), // Your live Vercel URL
+
+  description:
+    "Plan, organize, and view sacrament meeting programs for your ward. Manage meeting schedules and details in one place.",
+
+  metadataBase: new URL(
+    "https://sacrament-meetings-yfl8.vercel.app"
+  ),
+
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, organize, and view sacrament meeting programs for your ward. Manage meeting schedules and details in one place.",
+    siteName: "Sacrament Meeting Planner",
+    images: [
+      {
+        url: "/opengraph-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Sacrament Meeting Planner",
+      },
+    ],
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, organize, and view sacrament meeting programs for your ward. Manage meeting schedules and details in one place.",
+    images: ["/opengraph-image.webp"],
+  },
 };
 
 export default function RootLayout({
